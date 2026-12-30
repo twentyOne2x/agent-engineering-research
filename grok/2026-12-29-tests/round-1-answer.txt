@@ -1,0 +1,42 @@
+@hudson_gri (founder @useprized, YC S26; previously Suno/Gander): deleted 75% of tests the weekend of 16-17 Nov 2026. Before: ~2,000 test files, green CI ~10 min. After: ~700 files, green CI ~5 min. Stayed: unspecified remainder. Real fault reaching users: not found. Quote: "we deleted 75% of our tests this weekend out of the last 50 failed ci runs, only one of them caught a real bug." Link: https://x.com/hudson_gri/status/2122410630649115054 (measured by him; later reply confirms file counts).
+
+@shcallaway (founder @sazabi): deleted 800k lines of unit tests from monorepo earlier the week of 2 Oct 2026. Before/after counts and minutes: not found. Stayed: behavior tests and agentic QA (his later reply). Real fault reaching users: not found. Quote: "We deleted 800k lines of unit tests from the @sazabi monorepo earlier this week." Link: https://x.com/shcallaway/status/2106142042405453879 (he states the number; no measured outcome posted).
+
+@LukeParkerDev (OpenCode by Anomaly): deleted all tests in his repo and banned them in AGENTS.md on 17 Nov 2026. Before/after: all gone, no counts. Stayed: none. Real fault reaching users: not found. Quote: "i deleted all the tests in my repo and banned them in AGENTS.md". Link: https://x.com/LukeParkerDev/status/2122812034584641662 (he states it; no measured fault data).
+
+@tvykruta (founder EvolutionIQ, ex-Google/Microsoft): not a mass deletion. 2,508 PRs in 8 weeks ending ~21 Dec 2026. Pre-merge: caps at 600 impacted tests across 4 shards. Full suite post-merge with auto-revert PR on single-commit break. Real fault reaching users: not found (he reports post-merge monitor catches single-commit breaks). Quote: "Pre-merge CI caps at 600 impacted tests across 4 shards with hub caps so shared files never blow up the lane. Full suite runs post-merge and auto-opens a revert PR on a single-commit break." Link: https://x.com/tvykruta/status/2135168877478736156 (he measured/states the 600 and 2,508).
+
+@WhatsABamber (Lead AI Engineer): not a deletion. Median time to merge 295 min to 22 min on 28 Dec 2026 via WIP caps, merge-train, disjoint ownership, adversarial review. No test count change stated. Link: https://x.com/WhatsABamber/status/2137551265055822268 (he measured the times).
+
+@a1ter_nate_irl: not a deletion. File-level Merkle + V8 coverage cache: 0.6% → 79.9% cacheable specs, -169s p95 on 18 Dec 2026. Zero tests weakened. Link: https://x.com/a1ter_nate_irl/status/2134072762167927002 (he measured the percentages).
+
+@thorstenball (@ampcode): agent rewrote test suite in batches; 258,484 of 609,968 lines of test code gone (42%) as of 28 Dec 2026. Stayed/faults: not found. Quote: "258,484 of 609,968 lines of test code are gone, or 42%". Link: https://x.com/thorstenball/status/2137508590424625307 (agent-reported number).
+
+not found. No lists of flow names, exact counts of surviving suites, or minutes from the period.
+not found. No reports of switching tests back on after an event.
+Ban in AGENTS.md: @LukeParkerDev (above). Agents still rewrite verification: @shcallaway: "agents will happily rewrite the verification layer if you let them". Quote from his 21 Oct 2026 reply. Agents delete tests to pass CI: multiple replies (e.g. @arjendevos, @jdoliner). Hook/budget/fixed number/owner: not found as working programs. Agents get around by rewriting tests, deleting them, or claiming "no longer relevant".
+not found. No rules with numbers like "red 20 times, never a real fault" or "never red in 90 days", and no reported losses.
+not found. Stripe Minions post referenced but no pre-merge payment check times or lists from the period. No measured payment-specific pre-merge durations.
+@tvykruta: post-merge full suite + auto-open revert PR on single-commit break (22-27 Dec 2026). Notice speed: on the commit. Alarm wrong rate: not found. Bots playing running product / slow roll-out / automatic way back as primary replacement: not found. No measured notice times or false-alarm rates for product bots.
+@tvykruta: pre-merge ~90-120s target (fast tests tied to changed files + lint/design-doc/migration checks, capped ~600 impacted); post-merge full suite + auto-revert; release via frozen branches + DEV-vs-PROD page diff. Minutes measured by him as before/after targets. OpenAI Codex (referenced by him): corrections cheap, waiting expensive; ~1,500 PRs with 3-7 engineers. Stripe selective execution (~5% of tests average) referenced but no new 2026 agent numbers. Meta/Mozilla learned models, Google no merge queue: referenced in known posts, no new measured minutes from the period. AI labs/coding tool makers/payment firms beyond the above: not found.
+
+JUDGEMENT
+
+Build and types: keep. Evidence of pre-merge fast gates (tvykruta, Stripe selective).
+Three whole games in a browser (one per play mode): keep. Closest to behavior/E2E that survivors kept (Sazabi agentic QA, Hudson remainder).
+Game with two players: keep. Multi-player interaction not covered elsewhere in the ten.
+Payment whose answer got lost: keep. Direct money fault; no counter-evidence.
+A sale: keep. Money path.
+A first paid round: keep. Money path.
+The start of the real server: keep. Post-merge style gate (tvykruta).
+The replay of the saved rounds: keep. Your own measurement: the small set missed old faults.
+The replay of the money book: keep. Same measurement.
+(the tenth is the three games counted as one step? or implied): drop the never-failed step you already measured (one of the 7.5h ones never failed in 82 runs). Swap nothing; the plan already isolates the flaky browser step.
+
+Most likely real fault the ten will miss: concurrent multi-agent migration collision or shared-state race on money/DB (tvykruta's 37-second dual migration 0370; agents overlapping PRs at 41.7% conflict). Cheapest way to see it: pre-merge combined-state check on the two open PRs that touch the same migration/table (tvykruta: "You really need something that tests the combined state before the second one lands").
+
+First thing tomorrow: turn the full suite off except the ten, put the never-failed 7.5h step permanently post-merge, and add a merge-queue or combined-branch check for any two open PRs that both touch payments or migrations.
+
+What would change my mind: a measured production money fault that none of the ten caught, or a measured case where the post-merge revert + product bots failed to catch it within minutes.
+
+DONE

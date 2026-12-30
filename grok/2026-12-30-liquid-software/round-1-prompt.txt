@@ -1,0 +1,43 @@
+ROLE AND GOAL
+You are an engineer who reads everything the Paradigm team (the crypto investment and research firm, including its engineering and research people) writes about building software with many AI agents. Search X deeply: posts, long threads, replies, quote posts, and the articles they link to. I have to decide this week what we change in how our own agents build, check, merge and release code. The term I am looking for is "liquid software" (also "liquid code", "fluid software", "software as liquid"). I want to know what they really mean by it, who coined it, what they built, and what happened when they used it.
+
+OUR SITUATION, all measured
+- One private TypeScript and Rust monorepo: a web game with a server, a database and payments. About 25 coding agents write in parallel, day and night. Other agents review once. No person approves by hand.
+- About 40 merges a day. The full check on the main branch takes 7 minutes when the machine is quiet. From merge to the last test server: 26 to 42 minutes.
+- 67 approved changes wait to merge. Almost all of them clash with newer code by the time their turn comes.
+- 1,800 finished pieces of work were never merged and are now worthless, because the code moved on.
+- We deleted almost all unit tests and check state and money with deterministic simulation (one seed, simulated clock and network), plus ten end to end journeys.
+- In one week 250 test jobs were cut off by time limits, 215 machine hours, mostly because one 24 core server was overloaded.
+- The repository has 8,100 files. We want it far smaller.
+
+WHAT WE TRIED
+- Many tickets in parallel: most of the work clashed. Fewer, wider tickets: better.
+- Several reviews for each change: 2.3 on average, little gain. Now one.
+- A merge queue with groups: one bad change sank the group. Now a program picks and checks each change by its content.
+
+WHAT WE THINK, tell us where it is wrong
+1. Code that agents can write again in minutes should be thrown away and written again against newer main instead of being rebased.
+2. What must last is the specification, the invariants and the data, not the code.
+3. The simulation is the real gate. Everything else can run after merging.
+
+ALREADY KNOWN, do not only repeat these. Start from them: read their threads, replies and who disagrees.
+Paradigm's article "Effective Swarm Riding for Engineers" (paradigm.xyz/writing/swarms, 20 November 2026), which says to remove unit tests written by agents and to use deterministic simulation tests. Georgios Konstantopoulos (@gakonst) of Paradigm on agents.
+
+QUESTIONS
+1. Who used the words "liquid software" first in this sense, when, and in which exact post or article? Quote the sentence that defines it. If Paradigm people did not use it, say so and name who did.
+2. Which posts by Paradigm people since September 2026 are about this idea, even under another name? For each: handle, role, date, link, the main claim, one exact quote.
+3. What do they do in practice when code is "liquid": do they rewrite instead of rebase, regenerate whole modules, keep specifications as the source, or change software while it runs? Name the project and the size.
+4. What do they keep solid, so that rewriting is safe: simulation, formal proofs, types, a recorded history of real traffic, interfaces? What exactly must be green before a rewritten part goes live?
+5. Which numbers do they give: changes a day, time from idea to live, agents for each person, machine cost, faults that reached users?
+6. Which tools or repositories did they publish for it, open source or not? Link each and say what it does.
+7. Who disagrees with numbers or with a story of failure? Who tried it and went back?
+8. How does it fit code that moves money, where a mistake cannot be undone? What do they themselves exclude?
+
+EVIDENCE
+For each claim: handle, role, date, link, the exact figure, and whether the person measured it or only says it. "Not found" is a good answer. Do not guess what the term could mean. If you find nothing under the exact words, say that first and then give the nearest ideas, clearly marked as nearest.
+
+JUDGEMENT
+Rank what you found by effect for a system like ours, with the reason. The one thing to do first. What would change that view.
+
+FORM
+Numbered, short, no general advice. End with DONE on its own line.

@@ -1,0 +1,45 @@
+ROLE AND GOAL
+You are a staff engineer who has cut a large test suite down hard while coding agents wrote most of the code. Search X deeply: posts, long threads, the replies, and linked engineering posts. Use what was written between 28 October and 29 December 2026. Today we go from 59 test steps to 10 before a release. I have to decide which ten, and what keeps the suite from growing back. I want what really happened to people, not best practices.
+
+OUR SITUATION, all measured
+- One private TypeScript monorepo: a web game with a server, a database and payments. About 25 coding agents write in parallel. No person approves by hand.
+- The repository holds about 1,570 unit and page test files and 1,690 saved simulated game rounds. In four days, 325 saved rounds and 81 test scenarios were added, although agents had been told to write no new unit tests.
+- The full run is 59 steps and about 209 minutes of work. It plays before every release and after merging.
+- One browser step was red in 33 of its last 35 runs. In ten days 282 changes went through the last check before the merge and 190 were green. Two of its steps cost 7.5 hours: one never failed in 82 runs, the other is a rehearsal of the release that also plays later.
+- That last check took 34 minutes in the middle this morning, 11 minutes the day before, because the server is overloaded by tests.
+- About 658 finished changes wait for the merge. About 49 merges went in during the last 24 hours.
+- One 32 thread Linux server does most of the work. Three more computers help.
+
+WHAT WE TRIED
+- "Agents write no unit tests". They wrote saved rounds and scenarios instead.
+- A small set of saved rounds: it missed old faults that the full list catches.
+- Running only what a change touches, by folder: too much ran, because folders say little about what a change can reach.
+
+WHAT WE PLAN, in this order. Tell me where it is wrong.
+1. Ten steps stay: build and types, three whole games in a browser (one for each way to play), a game with two players, a payment whose answer got lost, a sale, a first paid round, the start of the real server, the replay of the saved rounds, the replay of the money book.
+2. Everything else is off. Nothing is deleted yet.
+3. A new test comes in only if it names a real loss that none of the ten catches, and which of the ten it replaces. The number stays ten.
+4. Changes without payments merge after a check of a few minutes. The ten play on main afterwards, and a guilty change is undone by a program.
+5. The new version goes to one test server first, and bots play there all day. What they hit counts more than a test.
+
+ALREADY KNOWN, do not list these again. Start from them: read their threads, their replies and the people who disagree.
+@tvykruta (21, 22 and 27 December: 2,508 changes in 8 weeks, at most 600 tests before the merge, the rest after it). @WhatsABamber (28 December: 295 to 22 minutes). @a1ter_nate_irl (18 December: result cache 0.6 to 79.9 percent). Company posts we have read: Stripe on running only the tests that opened a changed file, Meta and Mozilla on picking tests by a learned model, Google on having no merge queue, OpenAI's Codex repository on fast checks before and the full run after the merge, Paradigm on banning unit tests by agents.
+
+QUESTIONS
+1. Who deleted or switched off most of their tests in the last two months while agents wrote the code? For each: how many before and after, which ones stayed, and which real fault reached users because of it?
+2. What do the smallest surviving suites hold? I want the lists themselves: names of the flows, number of them, minutes.
+3. Who switched tests back on, which ones, and after what event?
+4. How do people stop agents from adding tests? What works in a program (a hook, a budget in minutes, a fixed number, an owner for each test), and what did the agents do to get around it?
+5. Who removes a test by its record, for example "red 20 times, never a real fault" or "never red in 90 days"? What rule and which numbers do they use, and what did they lose by it?
+6. For changes that touch payments: which checks do people with real money still run before the merge, and how long do they take?
+7. Who replaced tests by bots or agents that use the running product, by a slow roll-out, or by an automatic way back? How fast did they notice a real fault, and how often was the alarm wrong?
+8. How do companies with very many agents (AI labs, coding tool makers, large shops and payment firms) arrange this today: what plays before the merge, after it and before the release, with minutes?
+
+EVIDENCE
+For every claim: handle, what the person does, date, link, the exact figure, and whether they measured it or only say it. Quote the one sentence that carries it. If two people contradict each other, show both. Write "not found" where you have nothing. Do not guess and do not fill up the list.
+
+JUDGEMENT
+Go through our ten one by one: keep, swap or drop, with the reason from the evidence. Name the one real fault that a system like ours will most likely miss with these ten, and the cheapest way to see it. Name the first thing to do tomorrow. Then say what would change your mind.
+
+FORM
+Numbered by question, short sentences, no general advice, no introduction. End with DONE on its own line.

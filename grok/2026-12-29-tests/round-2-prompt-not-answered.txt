@@ -1,0 +1,8 @@
+Round 2, same rules for evidence. Points on @hudson_gri, @thorstenball and @tvykruta are useful. Leave out everybody for whom you had no figure.
+1. @hudson_gri deleted 75 percent of the tests (about 2,000 files to about 700) because only 1 of the last 50 failed runs had caught a real bug. Read the whole thread, every reply and later posts. How did they choose which tests to delete, by hand or by a program? What stayed, by kind? What did people object, with numbers? Has anything broken since 17 November?
+2. @thorstenball: 42 percent of the lines of test code gone. How did the agent decide, what was rewritten instead of deleted, who checked it, how long does the run take now?
+3. @shcallaway replaced unit tests by behaviour tests and agents that use the product. How many of these runs, how long, how often wrong?
+4. Our own failed runs of the last ten days look the same as in point 1: most reds were a slow machine, not a fault. Who measured the share of false reds for browser tests that agents run on a full machine, and what brought it down most: fewer at once, moving the clock of the server instead of waiting, one build for all tests, or running again?
+5. Our ten checks rebuild the website once for each browser test, 70 to 100 seconds each time, and wait in real time for timers of 20 to 50 seconds. Who describes, with minutes before and after, one build shared by all browser tests, or a clock that the test moves? Links.
+6. Search for people who describe the failure: "we deleted the tests and then". Since 1 September 2026. What broke, how was it noticed, how long did it last?
+Judgement: with only this evidence, how low can we go below ten, which one goes first, and what do we watch instead? End with DONE on its own line.

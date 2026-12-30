@@ -1,0 +1,44 @@
+ROLE AND GOAL
+You are an engineer who runs 20 or more coding agents in parallel for weeks, not for a demo. Search X deeply: posts, long threads, the replies, and linked engineering posts. Use what was written between 28 October and 29 December 2026. I have to decide this week which program decides what every agent does next, and what wakes an agent. I want what really happened to people, not best practices.
+
+OUR SITUATION, all measured
+- About 25 agents work in parallel on one TypeScript monorepo, in 28 places on one 24 core Linux server. Scripts give them tickets. Twelve long running agents lead one area each.
+- Building one ticket takes 20 minutes in the middle, 50 for the slowest tenth. Reading (review) takes 8 minutes in the middle.
+- But a finished change waits 37 minutes in the middle, and 8 hours for the slowest quarter, before a review is even booked. After a test has ended, the ticket waits for its agent to come back: 340 hours in 636 cases. 307 of these hours are only waiting for a free place.
+- 27 percent of the builders' time in the last 24 hours went into watching a test run. Each of them holds a place meanwhile.
+- The program that hands out work goes over about 1,100 finished changes, 260 at a time, 19 minutes for one pass. What becomes ready just after a pass waits for the next.
+- Whoever books a ticket chooses its priority. So everything became urgent: 42 agents were started by priority in one hour, none of them for the 60 joining jobs that would have emptied the pile.
+- Alarms: 339 messages in 81 hours. 194 were summaries, one every 12 minutes. In 310 of 373 handoff alarms nothing was started. The one alarm that starts an agent by itself works, after 5 minutes in the middle, but 52 of its 99 starts were the same question.
+
+WHAT WE TRIED
+- More agents: the pile in front of merging grew.
+- A program that reads the line every 5 minutes, names the slowest step and moves places there. It starts one agent when the same step stays stuck. On trial now.
+- Agents that end while a test runs and are started again with the same session when it is over. Works, but the restart waits for a place.
+
+WHAT WE PLAN, in this order. Tell me where it is wrong.
+1. A step that ends starts the next one by an event, in seconds. No program walks over a list any more.
+2. The place of an agent follows the pile in front of the slowest step. Nobody who books a ticket chooses its priority.
+3. An agent never waits: it hands in a form that says what happens on green and on red, and a program carries that out.
+4. A model is asked only when a program has no answer. The same question is not asked twice in three days.
+
+ALREADY KNOWN, do not list these again. Start from them: read their whole threads, their replies and the people who disagree.
+@yeemio (23 December: 5 agents, 71 percent of the clock was waiting, direct handoff in 32.5 seconds; 28 December: 267 restarts of the same session). @z_j_s (26 December: 65 percent of the tokens went into waking a watching agent, a small program replaced it and missed 6 real stalls). @lazeski (27 December: replaced polling by an event, then the listener woke a bot on its own comments). @sairahul1 (14 December: 50 million tokens watching one job, 1.9 million when woken at the end). @superalesha (30 November: 27.2 hours of pure sleep).
+
+QUESTIONS
+1. Who measured where the time of a change goes, from idea to live, with many agents? What share was waiting, between which steps, and what brought it down?
+2. Who replaced a polling or list walking program by events? What broke afterwards: lost events, doubles, loops? How do they notice an event that never came?
+3. How do people decide which work gets the next free agent when building, reviewing, joining and testing compete? Who does it by a rule in code, and what is the rule?
+4. Who let the agents or the people choose priorities, and what ended the race to the top?
+5. Which signals start an agent without a person at real sites, how many of these starts led to a merged repair, and which signals did they switch off again?
+6. How do people stop an agent from holding a place while it waits, and what did a restart of the same session cost in time and tokens?
+7. Who cut most of their own orchestration code or alarms, and what did they keep?
+8. At which number of agents did more agents stop bringing more merged changes, and what was the limit then?
+
+EVIDENCE
+For every claim: handle, what the person does, date, link, the exact figure, and whether they measured it or only say it. Quote the one sentence that carries it. If two people contradict each other, show both. Write "not found" where you have nothing. Do not guess and do not fill up the list.
+
+JUDGEMENT
+Rank the four steps of our plan by how much waiting they take away in a system like ours, with the reason from the evidence. Name the one to do first, the one to drop, and what you would need to see to change your mind. Then name one thing nobody in this field seems to have solved.
+
+FORM
+Numbered by question, short sentences, no general advice, no introduction. End with DONE on its own line.

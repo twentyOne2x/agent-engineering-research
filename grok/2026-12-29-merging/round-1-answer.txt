@@ -1,0 +1,29 @@
+@tvykruta (Tomas Vykruta, coding agents on one private repo, 21–27 Dec 2026). Before: full pre-merge suite (20–35 min). After: pre-merge capped at 600 impacted tests (22 Dec: “Pre-merge CI caps at 600 impacted tests across 4 shards”), full suite post-merge on develop. Main breaks: two green branches collided on the same migration number and merged 37 s apart (21 Dec). Repair: post-merge monitor opens a revert PR automatically but does not merge it (“opens a revert PR automatically (doesn't auto-merge it though)”, 27 Dec). No measured break rate or duration given.
+@arnavshr (Arnav Sharma, 28 Dec 2026). Before: tests against older main. After: merge-queue test on latest main. One evening with reviews off: 23 PRs merged in 5 min, one broke main. No before/after frequency or duration.
+@tvykruta (27 Dec 2026). Post-merge monitor opens revert PR on single-commit break; does not auto-merge. “If a single commit broke it, it opens a revert PR automatically (doesn't auto-merge it though).” No data on multi-commit windows, wrong blame rate, or flake vs real distinction.
+Reason Machines / @larstalian (16 Oct 2026, Super Merge). Can point at the PR that caused a post-land break and can revert just that one; “a person makes that call.” No auto-merge of the undo, no measured wrong-blame rate.
+@arnavshr (28 Dec 2026). Turned reviews off, 23 PRs merged in 5 min, one broke main because tests ran on older main. “Now every PR to main is tested on top of the latest main just before it goes in.”
+@tvykruta (22 Dec 2026). Per-test impact graph from coverage + dynamic contexts + Python sys audit hook; hub caps so shared files do not explode the lane. “Pre-merge CI caps at 600 impacted tests.” Misses: not found.
+loaf / @lordOfAFew (9 Dec 2026). Change detection via workspace graph; vitest related for isolated edits; full suite on schema/core changes. Misses: not found.
+Tuist (18 Dec 2026). Per-test coverage; runs only tests that executed the changed file. Misses: not found.
+Not found.
+Reason Machines / @larstalian (16 Oct 2026, Super Merge). 99.8 % of batches passed CI on first try (measured, 904 PRs). Batch size not stated; bisect on failure.
+@tvykruta recommends batch size 2–3 (21 Dec). No measured land rate for others at that size.
+@garrytan (24 Dec 2026). Cut from 165 simultaneous threads to 24; hard cap of 10 active threads; “More than 10 finished changes waiting? Nobody starts a new one.” Same number of merges (87 vs 86 over 17 h), 69 % fewer test runs (237 vs 775). Measured.
+@WhatsABamber (28 Dec 2026). Hard WIP cap of 3–4 open PRs per repo. Median time-to-merge 295 min → 22 min; 43 merges that day. Measured.
+Not found.
+
+Judgement
+1 (merge-first for non-payments + post-merge full + bisect-then-auto-undo) shortens most: @tvykruta moved the bulk of tests post-merge and kept pre-merge under ~2 min while landing 2 508 PRs; @arnavshr’s 5-min burst shows the speed when the pre-merge gate is thin.
+3 (reachability selection) next: @tvykruta’s 600-test cap is exactly this; without it the pre-merge gate cannot stay short.
+2 (cache identical trees for payments) third: no direct measurement, but every post shows cancelled CI is the dominant cost.
+4 (WIP limit) fourth: @garrytan and @WhatsABamber both raised throughput by capping open work, not by speeding the queue.
+5 (split hot file) last: no evidence it was done under load; parallel-agent advice is “don’t touch the same files,” not “split while 100+ wait.”
+
+Do first: 1.
+Drop: 5 (no evidence it is the bottleneck once selection and WIP limits exist).
+Change mind if measured main-break duration or wrong-blame rate on auto-undo exceeds the current 22 h median wait.
+
+Unsolved: reliable automatic identification of the single guilty change among ≥10 intervening lands when the failure is flaky or timing-dependent.
+
+DONE

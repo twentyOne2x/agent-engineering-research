@@ -1,0 +1,44 @@
+ROLE AND GOAL
+You are a staff engineer who has run a merge queue for a team, or a fleet of coding agents, that lands more than 100 changes a day. Search X deeply: posts, long threads, the replies, and linked engineering posts. Use what was written between 28 October and 29 December 2026. I have to decide this week how changes get from "approved" to "on main". I want what really happened to people, not best practices.
+
+OUR SITUATION, all measured
+- One private TypeScript monorepo: a web game with a server, a database and payments. About 25 coding agents write in parallel, day and night. Other agents review. No person approves by hand.
+- 320 approved changes are waiting. From approval until a change is even put in a merge group: 22 hours in the middle, 45 hours for the slowest tenth.
+- We merge in groups. For a group that lands: joining 29 seconds, a short check 34 minutes, the whole test run 28 minutes, a last check before the push 29 minutes, the merge itself 38 seconds. Together about 2 hours. Only about 1 group in 10 lands. The rest fail, clash or are started again.
+- The last check is 81 percent one step: it replays about 1,600 saved simulated game rounds. It runs whenever a file in some folders changes, whether or not that file can reach the rounds. One saved round alone needs 8 minutes.
+- When a change is approved, about 1 in 4 clashes with something else that waits. After a day of waiting, more than 4 in 5 do. One server file is touched by 134 of the waiting changes.
+- One 24 core Linux server does most of the work, usually at a load of about 200. Two more computers help.
+
+WHAT WE TRIED
+- Bigger groups: one bad change sinks the group. Now the bad part is taken out and the rest goes on.
+- Automatic undo of a red main: it blamed the wrong change. The same commit was green in the full run three minutes before the undo was built. The red was one slow case that gave no answer in time.
+- Agents that resolve clashes: much of that work is done again, because main moves.
+
+WHAT WE PLAN, in this order. Tell me where it is wrong.
+1. Changes that do not touch payments merge after review and a check of a few minutes. The full suite runs on main afterwards. A red is played again, on main and on the commit before. Only then is the guilty change undone, without a person.
+2. Payment changes keep the full run before merging, but a result is reused when the source tree is identical.
+3. The saved rounds are chosen by what a change can reach, not by folder.
+4. Nobody starts new work while more than 50 approved changes wait.
+5. The file that everybody edits is split.
+
+ALREADY KNOWN, do not list these again. Start from them: read their whole threads, their replies and the people who disagree.
+@tvykruta (21, 22 and 27 December: 2,508 changes in 8 weeks, at most 600 tests before the merge, the rest after it, undo opened but not merged by itself). @garrytan (24 December: 165 threads cut to 24, same number of merges). @WhatsABamber (28 December: 295 to 22 minutes). @arnavshr (28 December: 23 merged in 5 minutes, 1 broke main). @a1ter_nate_irl (18 December: result cache 0.6 to 79.9 percent).
+
+QUESTIONS
+1. Who moved from "test everything, then merge" to "merge first, test after" with agents writing most of the code? For each: how often did main break before and after, how long was it broken, and who or what repaired it?
+2. Who runs an automatic undo that merges by itself? How do they find the guilty change when 10 or more landed in between, how often was it the wrong one, and how do they tell a flaky red from a real one?
+3. Who went back to testing before the merge, and what made them?
+4. How do people pick the tests for a change in a TypeScript monorepo, and which breakages did that picking miss? I want the misses, not the savings.
+5. With one file that a third of all changes touch: who split it while more than 100 changes were waiting, and in which order did they do it?
+6. What share of merge groups lands for others, at which group size, and what raised it most?
+7. Who limits open work instead of speeding up the merging, and what happened to the number of merged changes per day?
+8. For systems with payments: what do they still insist on before the merge?
+
+EVIDENCE
+For every claim: handle, what the person does, date, link, the exact figure, and whether they measured it or only say it. Quote the one sentence that carries it. If two people contradict each other, show both. Write "not found" where you have nothing. Do not guess and do not fill up the list.
+
+JUDGEMENT
+Rank the five steps of our plan by how much they shorten the time from approval to main in a system like ours, with the reason from the evidence. Name the one thing to do first, the one to drop, and what you would need to see to change your mind. Then name one thing nobody in this field seems to have solved.
+
+FORM
+Numbered by question, short sentences, no general advice, no introduction. End with DONE on its own line.

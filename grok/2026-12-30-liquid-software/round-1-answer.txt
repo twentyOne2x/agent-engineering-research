@@ -1,0 +1,60 @@
+1. Who used “liquid software” first in this sense
+
+Patrick Collison (@patrickc, Stripe CEO) used the phrase earlier, on 31 Oct 2026, for personal vibecoded apps with an agent-powered freeform “improvements” box. Exact sentence: “This pattern feels like a new kind of tool -- liquid software? -- and every application that doesn’t have this feature now has a slightly rigid and anachronistic flavor.” Link: https://x.com/patrickc/status/2116636967517798672 (and patrickcollison.com/dispatches/liquid-software).
+
+Georgios Konstantopoulos (@gakonst, General Partner & CTO @Paradigm, eng lead @Tempo) defined and popularized the term in the AI-agent / mission-critical sense on 17 Dec 2026. Exact defining sentence from the post: “Software evolves into liquid software continuously rewritten by agents, inside a solid world of specs and invariants co-designed with humans.” Full article: “When AI makes writing and rewriting code nearly free, software stops being static and becomes liquid software. Instead of organizing a fixed codebase, you spend your time deciding what stays frozen and what stays fluid.” Links: https://x.com/gakonst/status/2133596759859327200 and https://www.paradigm.xyz/writing/liquid-software.
+
+Older academic uses (1996 Hartman et al. on mobile code; later multi-device / continuous updates) exist but are a different meaning. Paradigm people used and defined the agent-swarm version.⁠X
+
+2. Paradigm posts since September 2026 on this idea (even under other names)
+
+@gakonst (GP/CTO Paradigm, Tempo eng lead), 17 Dec 2026, https://x.com/gakonst/status/2133596759859327200 + article: Liquid software = continuous agent rewrites inside solid specs/invariants. Quote: “Software evolves into liquid software continuously rewritten by agents, inside a solid world of specs and invariants co-designed with humans.”
+@gakonst, 20 Nov 2026, https://x.com/gakonst/status/2123839118409109853 + https://www.paradigm.xyz/writing/swarms: Swarm riding; remove agent unit tests, use DST, rewrite deps, TigerStyle, push-to-master. Quote: “Remove all unit tests written by the agent now and ban them in your AGENTS.md. Agents are one-shotting code that doesn’t need unit tests. Introduce Deterministic Simulation Tests instead.”
+@gakonst, 15 Nov 2026, https://x.com/gakonst/status/2122071743577927952: Rewriting Tempo with TigerStyle & DST. Quote: “We are actively rewriting software w/ TigerStyle & DST at Tempo.”
+@gakonst, 4 Nov 2026, https://x.com/gakonst/status/2118112656628629663: Zero-deps Zig Tempo rebuild with DST, 10x less LOC, tracks mainnet.
+@gakonst, 28 Nov 2026, https://x.com/gakonst/status/2126524533821886927: TEMPOLANG DSL encoding DST-found bugs as type constraints; outperforms Rust, syncs mainnet.
+@danrobinson (Paradigm), 18 Dec 2026, https://x.com/danrobinson/status/2134060291562561814 + https://www.paradigm.xyz/writing/swarm-scaling-laws: Swarm scaling laws, relays, nanoclimb. Quote from article: “Relays outperform solo agents… because long-running solo agents eventually get stuck polishing locally optimal solutions.” (Nearest: operationalizes the solid-eval / liquid-rewrite loop.)
+@gakonst, 15 Dec 2026, https://x.com/gakonst/status/2132895414244237579: Nanocode 1.0 durable harness used at Tempo/Paradigm.
+
+3. What they do in practice when code is “liquid”
+
+Rewrite/regenerate against solid specs, oracles, and DST rather than rebase stale branches. Regenerate modules and whole dependencies. At Tempo (payments/financial rails node): rebuilt in >5 languages in days; zero-deps Zig version that tracks mainnet and outperforms Rust (10x less LOC); TEMPOLANG DSL that encodes DST bugs as types. Agent-driven fuzzers: solid executor/corpus/checks; agent rewrites only the input generator, swaps live, rolls back if worse. JIT services: solid edge proxy + isolated candidate binary; shadow traffic, diff oracle + property/invariant checks + latency, gradual cutover (shadow → canary → full) only if better without breaking invariants; failure traces returned to agent. Database state must stay stable or be carefully migrated. Size: full Tempo node rewrites (production-relevant, mainnet-tracking).⁠Paradigm
+
+4. What stays solid so rewriting is safe
+
+Specs, invariants, ungamable evaluators, sandboxes, proxies, design systems (for UI), formal property libraries (conservation of supply, constant-time, wire-protocol conformance, memory bounds, lock-free concurrency), TigerStyle codebases, DST harnesses (controlled seed, clock, network, storage). Human-verified specs (prover only checks what it is given). What must be green before live: diff oracle + property verifier must show candidate beats incumbent on outputs/latency without violating any invariant; otherwise stay on incumbent. DST must pass (agents hunt bugs via simulation; failures are replayable by seed). Solid perimeter around secrets and external side effects.⁠Paradigm
+
+5. Numbers they give
+
+Swarm research (Dan Robinson et al., measured): >$75,000 experiments, up to 128 agents, 1,027 continuous transcripts, 2,405 ScoreBench runs, etc. 4-agent nanoclimb swarm ($400) beat 128-agent vanilla ($3,481); 16-agent reached score 873 (top ~25 of ~600); 0 major breakthroughs after first $20 in continuous solos.
+Tempo rewrites (stated by gakonst): >5 languages in days; Zig version 10x less LOC / 7x less build time, tracks mainnet.
+No published figures for production daily merges, idea-to-live time, agents-per-person, or user-facing faults on Tempo. Machine cost for research is the $75k+ figure (measured).
+
+6. Tools / repositories published
+
+Nanocode (durable agent harness, open source): https://github.com/nanocodexyz/nanocode — runs Codex/Claude/Antigravity/Pi, durability via append-only log, used in production at Tempo (Pyramid) and Paradigm (Centaur).
+nanoclimb (open source swarm/relay harness on nanocode): https://github.com/paradigmxyz/nanoclimb — clean-reset relays, qualitative plateau referee, host-isolated eval, stretch targets.
+Centaur (Paradigm’s open-source agent runtime): referenced in paradigm.xyz writings.
+TigerStyle: https://tigerstyle.dev/ (coding discipline for high-assurance; used in rewrites).
+DST references (Martin Fowler article, TigerBeetle VOPR, FoundationDB-style); they apply it, no single Paradigm “DST kit” repo found as the primary deliverable.
+
+7. Who disagrees / failure stories
+
+No Paradigm person or clear external case of measured failure + full reversion found. Responses to the swarms post include questions about unit-test value vs pure DST and DST boundaries with real deps/nodes. General multi-agent swarm failure literature exists but is not specific to this approach. gakonst continues to advocate it (29 Dec 2026 post: “you can be extremely degenerate with swarms if you architect your codebase to be TigerStyle, DST-able (no units), and with as few deps as possible. Game changer”).
+
+8. Fit for code that moves money
+
+They apply it to Tempo (high-assurance payments/financial rails that can move billions). Explicit: “correct software is the prerequisite to hillclimbing for performance”; DST fruitful for irrevocable money-moving code. Solid perimeter for side effects/secrets; invariants and diff oracles must hold before traffic shift; DB state handled carefully. They do not exclude money-moving systems; they treat correctness (DST + invariants + solid perimeter) as the non-negotiable foundation. No statement that money code must stay frozen forever.
+
+Judgement (ranked by effect for a system like yours)
+
+Highest: Treat the deterministic simulation (one seed, controlled clock/network/state) + invariants as the sole hard gate before anything goes live; ban agent-written unit tests. This directly matches their measured practice and your existing simulation setup; makes regeneration safe and turns review into “rerun the failing seed.”
+High: Stop rebasing clashing agent work; discard and regenerate from the solid specs/oracles against current main. Matches the “liquid” definition and eliminates the 1,800 worthless pieces and the 67 waiting clashes.
+Medium: Solid perimeter (proxies, locked auth/billing folders, isolated candidates, ungamable evaluators) + gradual traffic shift only after diff/invariant pass. Useful once simulation is strong; lower immediate impact than fixing the merge queue.
+Lower for this week: Full JIT services or property-library rewrites of every dep. High leverage long-term but not the first lever on your 40 merges/day and 26–42 min lag.
+
+One thing to do first: Make the simulation the non-bypassable gate and change the agent workflow so that any piece of work older than a short window is discarded and regenerated against current main + the simulation/invariants, rather than queued or rebased.
+
+What would change that view: A measured case (with numbers) of a money-moving system that lost funds or availability after switching to DST-only + liquid regeneration, or clear evidence that your current simulation does not cover the money paths the way Tempo’s does.
+
+DONE

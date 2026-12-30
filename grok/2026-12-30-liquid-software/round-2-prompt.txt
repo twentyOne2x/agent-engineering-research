@@ -1,0 +1,13 @@
+ROUND 2, same conversation. Points 1, 2, 3 and 5 are useful. In point 7 you found nobody who failed; look again, this time for people who describe the failure and not the idea. Point 8 repeats what they say about themselves; I need what happened.
+
+1. Read the whole thread and all replies of these posts and tell me who disagrees, with the strongest sentence of each: https://x.com/gakonst/status/2133596759859327200 , https://x.com/gakonst/status/2123839118409109853 , https://x.com/danrobinson/status/2134060291562561814 . Name the unanswered questions.
+2. Tempo rebuilt its node several times. What exactly compared the new version with the old one (the same blocks replayed, mirrored live traffic, saved seeds)? Which faults did the comparison miss, and were any rebuilt versions really put into service, or only run beside it? Quote and link.
+3. "Throw away and write again instead of rebasing": who measured it? For each: size of the change, how long the rewrite took against the rebase, how often the second version lost a fix that the first one had. Any author, not only Paradigm, since 1 October 2026.
+4. Who runs deterministic simulation as the only gate for a product with a normal SQL database and outside providers (payments, login, a blockchain node)? How do they keep the pretend provider true to the real one? What slipped through?
+5. Now attack this plan of ours, step by step, and say which step fails first at 25 agents and 40 merges a day, with a link to somebody who saw it happen:
+ a. An approved change that clashes is not joined by hand. An agent gets its one sentence of purpose, its proof and the newest main, and writes it again. The old version is only a reference.
+ b. The new version must pass the same saved simulated rounds as the old one plus the one that showed the fault.
+ c. A new game server is built beside the old one, gets a copy of the same requests, and its answers are compared before it serves anybody.
+ d. Interfaces, database steps, money rules and saved rounds stay frozen; everything between them may be written again at any time.
+
+Same rules for evidence: handle, role, date, link, exact figure, measured or only said. "Not found" is a good answer. End with DONE on its own line.
