@@ -11,3 +11,5 @@ The words are as they were. Only the page text around the answer and a few figur
 **Not checked:** "teams of 100 agents reach a 95 percent score about 10x faster than teams of 10, for about 14 percent more tokens" (Grok gives no link), the studies by Microsoft and Salesforce behind two posts, and the 61,435 permission requests in one post.
 
 **What we did with it:** an event starts the next step, the program that watches has no model, and a woken agent should go before new work.
+
+**Wrong in our own question:** the server has 16 cores and 32 threads, not 24 cores.

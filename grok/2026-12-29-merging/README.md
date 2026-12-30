@@ -11,3 +11,5 @@ The words are as they were. Only the page text around the answer and a few figur
 **Not checked:** everything in the answer that is not named above.
 
 **What we did with it:** merge first and test after for changes that do not touch payments, groups by area, reuse of green results.
+
+**Wrong in our own question:** the server has 16 cores and 32 threads, not 24 cores.

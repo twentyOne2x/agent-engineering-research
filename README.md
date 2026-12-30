@@ -2,7 +2,7 @@
 
 Who is worth reading on building software with many AI coding agents, what they claim, how sure that is, and what we changed because of it.
 
-We build a web game with about 25 coding agents in parallel on one Linux server, with our own programs for handing out work, tests, merging and releases. This is our reading list, kept honest: every source says whether its number was measured or only said, and whether we read the original.
+We build a web game with about 25 coding agents in parallel on one Linux server (16 cores, 32 threads, 128 GB of memory; two more computers take some of the tests), with our own programs for handing out work, tests, merging and releases. This is our reading list, kept honest: every source says whether its number was measured or only said, and whether we read the original.
 
 Inside: 224 sources, 60 people, 54 firms and projects, seven topic pages, our questions to Grok with its answers and what turned out wrong in them, and a page of our own takeaways, including what we dropped.
 
@@ -39,17 +39,16 @@ Pull requests are welcome. Whole articles do not belong in here, only short quot
 
 3 = changed a decision of ours. 2 = useful, some of it used. 1 = good to know. The weight says nothing about the quality of a person or a firm.
 
-## The ten sources that shaped our decisions most
+## The nine sources that shaped our decisions most
 
 1. **[Effective Swarm Riding for Engineers](https://www.paradigm.xyz/writing/swarms)**, Georgios Konstantopoulos, Paradigm. Decision: agents write no unit tests, simulation checks state and payments. (live)
 2. **[The Dawn of Liquid Software](https://www.paradigm.xyz/writing/liquid-software)**, the same author. Decision: a clashing change is written again on the newest code (our own reading, not in the essay), and a rebuilt part runs beside the old one with answers compared. (decided, not live)
 3. **[Rethinking the merge queue](https://x.com/larstalian/status/2111181902950637653)**, Lars Talian, Reason Machines. Decision: measure the gaps between steps, and let a new program only read beside the old one before it takes over. (decided)
 4. **[From open change to production in 3 to 10 minutes](https://x.com/a1ter_nate_irl/status/2134072762167927002)**, a1ter_nate_irl. Decision: reuse green results by touched code, groups by area, one build. (started)
-5. **[24 agent threads merged as much as 165](https://x.com/garrytan/status/2136219911873855935)**, Garry Tan. Decision: fewer agents and wider tickets while finished work waits. (tried; fixed limits were taken back)
-6. **[The OpenAI Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/)**, Okay Zed and Cyrus Forbes. Decision: an agent ends when it waits, the task keeps the state, an event wakes it. (started)
-7. **[What breaks at 2,508 merged changes](https://x.com/tvykruta/status/2135168877478736156)**, Tomas Vykruta. Decision: all tests run after the merge for changes that do not touch payments. (live)
-8. **[Four things we changed](https://x.com/arnavshr/status/2137549173893251148)**, Arnav Sharma. Decision: one review for each change; a waiting agent gives up its place. (first live, second started)
-9. **[Should you rewrite your whole test suite?](https://fin.ai/blog/should-you-rewrite-your-whole-test-suite)**, John McDowell, Fin. Decision: no real timers, the test moves the clock. (started)
-10. **[We deleted 75 percent of our tests](https://x.com/hudson_gri/status/2122410630649115054)**, Hudson Griffith. Decision: ten tests stay, for faults that are costly and silent. (live)
+5. **[The OpenAI Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/)**, Okay Zed and Cyrus Forbes. Decision: an agent ends when it waits, the task keeps the state, an event wakes it. (started)
+6. **[What breaks at 2,508 merged changes](https://x.com/tvykruta/status/2135168877478736156)**, Tomas Vykruta. Decision: all tests run after the merge for changes that do not touch payments. (live)
+7. **[Four things we changed](https://x.com/arnavshr/status/2137549173893251148)**, Arnav Sharma. Decision: one review for each change; a waiting agent gives up its place. (first live, second started)
+8. **[Should you rewrite your whole test suite?](https://fin.ai/blog/should-you-rewrite-your-whole-test-suite)**, John McDowell, Fin. Decision: no real timers, the test moves the clock. (started)
+9. **[We deleted 75 percent of our tests](https://x.com/hudson_gri/status/2122410630649115054)**, Hudson Griffith. Decision: ten tests stay, for faults that are costly and silent. (live)
 
 Next in line, because it is measured and not used yet: [Swarm Scaling Laws](https://www.paradigm.xyz/writing/swarm-scaling-laws) by Dan Robinson and Josu San Martin.

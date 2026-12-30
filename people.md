@@ -3,14 +3,13 @@
 
 Only what they say in public about building software. The role is the one a source states. Weight is about us, not about them.
 
-## Weight 3: changed a decision of ours (10)
+## Weight 3: changed a decision of ours (9)
 
 | Who | Role | Stands for | What we took | Why this weight | How sure |
 |---|---|---|---|---|---|
 | [a1ter_nate_irl](https://x.com/a1ter_nate_irl/status/2134072762167927002) | not stated | Reuse a green test when nothing it touches changed; test ideas on replayed history before building them. | Reuse by touched code, groups by area, one build for all jobs. | Measured both what helped and what made it worse. | we read a post |
 | [Arnav Sharma](https://x.com/arnavshr/status/2137549173893251148) @arnavshr | founder of Enterpret (profile) | Delete a slow step before you repair it; one review, one repair, one check. | One review for each change; a waiting agent gives up its place. | Same faults as ours, named with numbers. | we read a post |
 | [Dan Robinson](https://www.paradigm.xyz/writing/swarm-scaling-laws) @danrobinson | research at Paradigm (profile) | Short-lived agents that pass on only the best result beat one long agent. | To try: a fresh agent after two failed repairs, with the best version only. | The best measured text we have on how to arrange agents. | we read the original |
-| [Garry Tan](https://x.com/garrytan/status/2136219911873855935) @garrytan | president and CEO of Y Combinator (profile) | Fewer agents and less process merge as much. | Nobody starts new work while many finished changes wait. | Same merges with 69 percent fewer test runs, measured on one day. | we read a post |
 | [Georgios Konstantopoulos](https://www.paradigm.xyz/writing/liquid-software) @gakonst | author at Paradigm; general partner and CTO there and engineering lead at Tempo (Grok says so, not checked) | Code may be rewritten all the time if specs, invariants and simulation stay solid around it. | No tests written by agents; simulation instead; new version beside the old one with answers compared. | Two essays stand behind our largest changes of November and December. | we read the original |
 | [Hudson Griffith](https://x.com/hudson_gri/status/2122410630649115054) @hudson_gri | co-founder and CEO of Prized (profile) | Most red runs are noise; keep only tests for costly, silent faults. | Ten tests stay, most about payments and whole games. | Gives the rule for what to keep. | we read a post |
 | [John McDowell](https://fin.ai/blog/should-you-rewrite-your-whole-test-suite) | author at Fin | Let the model write the tests new, and force speed by lint rules. | No real timers; the test moves the clock. | A method with measured quality before and after. | we read the original |
@@ -18,10 +17,11 @@ Only what they say in public about building software. The role is the one a sour
 | [Okay Zed](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/) | member of technical staff at OpenAI (byline) | A task keeps its state, so any agent can go on after a wait. | Agent ends when it waits; an event wakes the next one. | The clearest public design for agents that wait. | we read the original |
 | [Tomas Vykruta](https://x.com/tvykruta/status/2135168877478736156) @tvykruta | founder of EvolutionIQ (profile) | At this speed the process must change: small checks before the merge, everything after it, undo opened by a program. | Merge first and test after for changes without money; the join gives the database number. | Closest to our size: many agents, one repository. | we read a post |
 
-## Weight 2: useful, some of it used (30)
+## Weight 2: useful, some of it used (31)
 
 | Who | Role | Stands for | What we took | Why this weight | How sure |
 |---|---|---|---|---|---|
+| [Garry Tan](https://x.com/garrytan/status/2136219911873855935) @garrytan | president and CEO of Y Combinator (profile) | Fewer agents and less process merge as much. | Tried a limit on open work, then took it back. Fewer, wider tickets stayed. | Same merges with 69 percent fewer test runs, measured on one day. | we read a post |
 | [Addy Osmani](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) | author on the Claude Code blog | Three kinds of tests are worth it: whole journeys, properties, old against new. | Supports old against new for a rebuilt part. | Names the method we chose for rebuilt parts. | we read the original |
 | [Alana Goyal](https://basecase.vc/notes/studying-swarms/) | author at Basecase | On maths tasks swarms do not beat one agent with the same budget. | nothing yet | Clean comparison against the fashion. | we read the original |
 | [Ben Holmes](https://www.warp.dev/blog/fix-your-agent-verification-loop) | author at Warp | A lean test suite, then properties and model checking. | nothing yet | Same direction as ours. | we read the original |

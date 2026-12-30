@@ -12,3 +12,5 @@ The words are as they were. Only the page text around the answer and a few figur
 **Not checked:** "2,405 ScoreBench runs" (we did not find it in the article), "payments rails that can move billions", the sentence that simulation is fruitful for money that cannot be called back, a post of 29 December without a link, the paper of 1996, and the replies. "No story of failure found" is only the result of one search.
 
 **What we did with it:** two decisions, both of 30 December: write clashing changes again, and run a rebuilt part beside the old one.
+
+**Wrong in our own question:** the server has 16 cores and 32 threads, not 24 cores.
