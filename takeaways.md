@@ -1,6 +1,6 @@
 # Our own takeaways
 
-State on 30 December 2026. **live** = in use. **started** = ordered or partly built. **decided** = chosen, not built. **not tried** = an idea. **dropped** = used and given up. "Live" does not mean "proved": where a number is missing, it says so.
+State on 31 December 2026. **live** = in use. **started** = ordered or partly built. **decided** = chosen, not built. **not tried** = an idea. **dropped** = used and given up. "Live" does not mean "proved": where a number is missing, it says so.
 
 | Date | Conclusion | State | From | What we know so far |
 |---|---|---|---|---|
@@ -18,6 +18,9 @@ State on 30 December 2026. **live** = in use. **started** = ordered or partly bu
 | 30 Dec 2026 | A change that clashes is written again on the newest code, not repaired. | decided | our reading of [Liquid Software](https://www.paradigm.xyz/writing/liquid-software) | The essay does not say it. To be checked after 1, 2, 3 and 7 days. |
 | 30 Dec 2026 | A rebuilt part runs beside the old one. Answers are compared before it serves anybody. | decided | Liquid Software, [Reason Machines](https://x.com/larstalian/status/2111181902950637653) | To be checked after 1, 2, 3 and 7 days. |
 | 30 Dec 2026 | A killed job gets more time, and its passed parts are kept. | started | own counts, [Block](https://engineering.block.xyz/blog/the-missing-piece-for-local-ai-development) | About 250 jobs and 215 machine hours were lost in one week. |
+| 31 Dec 2026 | Job classes on the test server: merging and releases first, batch work moves to another machine when the place is needed. | started | [Google, Borg](https://research.google.com/pubs/archive/43438.pdf) | Trial from 31 December. It stays only when more jobs end in an hour. |
+| 31 Dec 2026 | A target of 80 percent for the server, counted on processors and not on job places. | started | [Google on capacity](https://sre.google/static/pdf/login_winter20_10_torres.pdf) | Before it: 112 processors promised on 32 threads, 95 percent busy. The number 80 is ours. |
+| 31 Dec 2026 | Many alarms at once get one step back: group by cause, small repair near the goal, rebuild far from it. | started | own practice, [Anthropic](https://claude.com/resources/articles/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic) had three short-lived patches before a rebuild | 24 alarms became five causes. No result yet. |
 | Dec 2026 | Rewritten core parts in Rust get Kani proofs before they take over. | decided | [Kani](https://model-checking.github.io/kani/) | We say "proved" only together with the bounds. |
 | Dec 2026 | Large merge groups made by hand. | dropped | [GitHub](https://github.blog/engineering/engineering-principles/how-github-uses-merge-queue-to-ship-hundreds-of-changes-every-day/) had the same story | One bad change sank the group. About 1 group in 10 landed. |
 | Dec 2026 | Whoever books a ticket chooses its priority. | dropped | own counts | Everything became urgent: 42 agents started by priority in one hour, none for the pile. |

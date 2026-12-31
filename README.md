@@ -4,7 +4,7 @@ Who is worth reading on building software with many AI coding agents, what they 
 
 We build a web game with about 25 coding agents in parallel on one Linux server (16 cores, 32 threads, 128 GB of memory; two more computers take some of the tests), with our own programs for handing out work, tests, merging and releases. This is our reading list, kept honest: every source says whether its number was measured or only said, and whether we read the original.
 
-Inside: 225 sources, 60 people, 54 firms and projects, seven topic pages, our questions to Grok with its answers and what turned out wrong in them, and a page of our own takeaways, including what we dropped.
+Inside: 230 sources, 60 people, 54 firms and projects, eight topic pages, our questions to Grok with its answers and what turned out wrong in them, and a page of our own takeaways, including what we dropped.
 
 Is something about you or your work wrong or out of date? Open an issue and we correct it.
 
@@ -13,7 +13,8 @@ Is something about you or your work wrong or out of date? Open an issue and we c
 | Page | What it holds |
 |---|---|
 | [takeaways.md](takeaways.md) | our own conclusions, with date and state |
-| [topics/](topics/) | [liquid software](topics/liquid-software.md), [swarms and relays](topics/swarms.md), [simulation and proofs](topics/simulation-proofs.md), [tests and merging](topics/tests-merging.md), [agents that wait](topics/agents-waiting.md), [keeping done work](topics/keeping-work.md), [releases beside the old version](topics/releases.md) |
+| [topics/](topics/) | [liquid software](topics/liquid-software.md), [swarms and relays](topics/swarms.md), [simulation and proofs](topics/simulation-proofs.md), [tests and merging](topics/tests-merging.md), [agents that wait](topics/agents-waiting.md), [sharing machines](topics/machines.md), [keeping done work](topics/keeping-work.md), [releases beside the old version](topics/releases.md) |
+| [questions/](questions/) | questions to the open web and prompts for our own reviews, with a note on what was checked |
 | [people.md](people.md), [firms.md](firms.md), [papers.md](papers.md) | the index, by weight for us |
 | [data/](data/) | the same as JSON lines; the pages are made from it |
 | [grok/](grok/) | each question and answer, with a note on what was checked and what Grok got wrong; [how to ask](grok/HOW-TO-ASK.md) |
