@@ -4,7 +4,7 @@ Who is worth reading on building software with many AI coding agents, what they 
 
 We build a web game with about 25 coding agents in parallel on one Linux server (16 cores, 32 threads, 128 GB of memory; two more computers take some of the tests), with our own programs for handing out work, tests, merging and releases. This is our reading list, kept honest: every source says whether its number was measured or only said, and whether we read the original.
 
-Inside: 224 sources, 60 people, 54 firms and projects, seven topic pages, our questions to Grok with its answers and what turned out wrong in them, and a page of our own takeaways, including what we dropped.
+Inside: 225 sources, 60 people, 54 firms and projects, seven topic pages, our questions to Grok with its answers and what turned out wrong in them, and a page of our own takeaways, including what we dropped.
 
 Is something about you or your work wrong or out of date? Open an issue and we correct it.
 
