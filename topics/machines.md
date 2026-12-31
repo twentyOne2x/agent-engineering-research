@@ -24,13 +24,14 @@ State on 31 December 2026. Nobody we found has published how an AI firm shares i
 ## What we do
 
 - We had classes but counted places. On 31 December our server with 32 threads had promised 112 processors to 28 containers and was 95 percent busy.
-- The same share of a long test took 46 processor minutes on a calmer machine and 109 on the full server. The machines differ, so the cause is likely and not proved.
-- Since 31 December a trial: at most the 32 threads are promised, the target is 80 percent on average, merging and releases go first, the rest goes to two other computers. A pushed out job keeps its finished parts.
-- It stays only when more jobs end in an hour. There is no result yet.
+- Corrected the same day: we first wrote that one share of a long test cost 46 processor minutes on a calmer machine and 109 on the full server. Those numbers were run time with the waiting inside. Counted by the system, a run that showed 113 minutes used 33 processor minutes. It got 2.7 of the 12 processors it was promised. So the full machine made the test slower, and nothing shows that it made it dearer.
+- Since 31 December a trial: at most the 32 threads are promised, the target is 80 percent on average, merging and releases go first, the rest goes to two other computers.
+- It stays only when more jobs end in an hour. There is no result yet. After the correction we expect single jobs to get faster, and not clearly more finished jobs.
+- Pushing out is not built. In two hours only 14 ordinary jobs ran there, about 80 minutes in all, so there was almost nothing to push out.
 
 ## What we should try next
 
-1. Record for each kind of job what it really used, and book by that instead of by a wish.
+1. Record for each kind of job the processor time the system counted, never the run time, and book by that.
 2. Try three numbers of side by side jobs for the longest test and keep the one with the most finished work.
 3. Look at disk and memory in the same hour, not only at processors.
 4. Count the hours lost by pushing out. If they are more than the hours won, drop that rule.
